@@ -194,8 +194,8 @@ class Assistant:
         # Compile the graph
         self.graph = graph_builder.compile(checkpointer=self.memory)
 
-    async def run_superstep(self, message, success_criteria, history):
-        config = {"configurable": {"thread_id": self.assistant_id}}
+    async def run_superstep(self, message, success_criteria, history, recursion_limit: int = 50):
+        config = {"configurable": {"thread_id": self.assistant_id}, "recursion_limit": recursion_limit}
 
         state = {
             "messages": message,

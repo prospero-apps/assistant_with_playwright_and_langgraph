@@ -33,11 +33,11 @@ def cleanup(assistant):
 
 # Gradio interface
 ui_theme = gr.themes.Soft(
-    primary_hue="blue",
-    secondary_hue="purple",
-    neutral_hue="slate",
+    primary_hue="red",
+    secondary_hue="rose",
+    neutral_hue="gray",
 ).set(
-    body_background_fill="linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+    body_background_fill="linear-gradient(135deg, #be185d 0%, #881337 100%)",
     button_primary_background_fill="*primary_600",
     panel_background_fill="rgba(255, 255, 255, 0.1)",
 )
@@ -45,9 +45,7 @@ ui_theme = gr.themes.Soft(
 with gr.Blocks(title="Assistant", theme=ui_theme) as ui:
     gr.Markdown("## My Smart Personal Assistant")
     assistant = gr.State(delete_callback=cleanup)
-
-    with gr.Row():
-        chatbot = gr.Chatbot(label="Assistant", height=250, type="messages")
+    
     with gr.Group():
         with gr.Row():
             message = gr.Textbox(show_label=False, placeholder="Ask your assistant...")
@@ -55,6 +53,10 @@ with gr.Blocks(title="Assistant", theme=ui_theme) as ui:
             success_criteria = gr.Textbox(
                 show_label=False, placeholder="Enter your success criteria here..."
             )
+
+    with gr.Row():
+        chatbot = gr.Chatbot(label="Assistant", height=500, type="messages")
+
     with gr.Row():
         reset_button = gr.Button("Reset", variant="stop")
         go_button = gr.Button("Go!", variant="primary")
