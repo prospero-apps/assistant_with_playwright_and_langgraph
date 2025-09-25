@@ -1,4 +1,4 @@
-# Personal Assistent with Playwright and Langgraph
+# Personal Assistant with Playwright and Langgraph
 
 The app answers questions using tools. The interface was created with Gradio:
 
@@ -22,3 +22,4 @@ The agent can create a text file with markdown. For example, in the session show
 The app is monitored on LangSmith:
 
 <img width="1260" height="771" alt="image" src="https://github.com/user-attachments/assets/764126ad-3c26-47aa-a0ed-001083df0ba8" />
+
