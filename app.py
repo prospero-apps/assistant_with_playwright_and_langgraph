@@ -9,6 +9,10 @@ async def setup():
 
 
 async def handle_message(assistant, message, success_criteria, history):
+    # Ensure assistant is initialized (can be None if load not finished yet)
+    if assistant is None:
+        assistant = Assistant()
+        await assistant.setup()
     results = await assistant.run_superstep(message, success_criteria, history)
     return results, assistant
 

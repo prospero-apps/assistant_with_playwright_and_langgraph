@@ -7,7 +7,7 @@ from langchain_experimental.tools import PythonREPLTool
 from langchain_community.utilities import GoogleSerperAPIWrapper
 from langchain_community.utilities.wikipedia import WikipediaAPIWrapper
 from langchain_community.tools import YouTubeSearchTool
-from langchain_community.utilities import YouTubeSearchAPIWrapper
+from langchain_community.tools import YouTubeSearchTool
 from langchain_community.tools import ArxivQueryRun
 from langchain_community.utilities import ArxivAPIWrapper
 from dotenv import load_dotenv
@@ -51,13 +51,8 @@ async def other_tools():
 
     wikipedia_wrapper = WikipediaAPIWrapper()
     wiki_tool = WikipediaQueryRun(api_wrapper=wikipedia_wrapper)
-
-    youtube_wrapper = YouTubeSearchAPIWrapper(
-        search_limit=5,  # Number of results to return
-        language="en"  # Language preference
-    )
-
-    youtube_tool = YouTubeSearchTool(api_wrapper=youtube_wrapper)
+    
+    youtube_tool = YouTubeSearchTool()
 
     arxiv_wrapper = ArxivAPIWrapper(
         top_k_results=5,  # Number of papers to return
