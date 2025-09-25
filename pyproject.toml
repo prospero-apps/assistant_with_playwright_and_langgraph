@@ -1,0 +1,15 @@
+[project]
+name = "assistant-with-playwright-and-langgraph"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.68.0",
+    "gradio>=5.47.0",
+    "langchain>=0.3.27",
+    "langgraph>=0.6.7",
+    "openai>=1.109.1",
+    "playwright>=1.55.0",
+    "pydantic>=2.11.9",
+]
